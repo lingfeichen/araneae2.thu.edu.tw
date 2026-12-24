@@ -46,13 +46,13 @@ p { margin: 0 0 1em; }
   background: rgba(246, 245, 239, .88); backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.site-header .wrap { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; min-height: 68px; }
+.site-header .wrap { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-height: 68px; padding-top: 6px; padding-bottom: 6px; }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); flex: none; }
 .brand svg { width: 38px; height: 38px; }
 .brand b { display: block; font-size: 1.15rem; line-height: 1.2; }
 .brand small { display: block; font-size: .74rem; color: var(--muted); line-height: 1.2; }
-.nav { flex: 1; min-width: 0; }
-.nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; justify-content: flex-end; overflow-x: auto; scrollbar-width: none; }
+.nav { flex: 1 1 auto; min-width: 0; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; justify-content: flex-end; flex-wrap: wrap; row-gap: 4px; }
 .nav ul::-webkit-scrollbar { display: none; }
 .nav a { display: block; padding: 8px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .93rem; white-space: nowrap; }
 .nav a:hover { background: var(--green-soft); color: var(--green); }
@@ -60,7 +60,7 @@ p { margin: 0 0 1em; }
 .lang { flex: none; font-size: .85rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--card); }
 .lang:hover { border-color: var(--green); }
 @media (max-width: 880px) {
-  .site-header .wrap { flex-wrap: wrap; gap: 6px 12px; padding-top: 8px; }
+  .site-header .wrap { gap: 6px 12px; padding-top: 8px; }
   .nav { order: 3; flex-basis: 100%; }
   .nav ul { justify-content: flex-start; padding-bottom: 8px; }
   .lang { margin-left: auto; }
@@ -410,3 +410,6 @@ html.js .in .story-art * { animation-play-state: running; }
 .site-search button { border: 0; cursor: pointer; font: inherit; }
 .brand .brand-logo { height: 58px; width: auto; display: block; }
 @media (max-width: 600px) { .brand .brand-logo { height: 42px; } }
+
+/* keep long words from spilling out of boxes */
+h1, h2, h3, h4, p, li, td, th, figcaption, small, b { overflow-wrap: break-word; }
